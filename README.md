@@ -2,11 +2,22 @@
 
 手机和斐讯悟净 A1 在同一个家庭局域网里就能遥控。应用用 Java、Android View 和 Canvas 编写，只声明联网权限。最低支持 Android 8.0。
 
-**[下载 v1.1.1 APK](https://github.com/ziyang89/phicomm-a1-remote/releases/tag/v1.1.1) · [踩坑记录与排障](docs/pitfalls.md) · [协议和测试](docs/protocol.md)**
+**[首次联网 · Windows EasyLink 和路由器设置](docs/wifi.md) · [下载 v1.1.1 APK](https://github.com/ziyang89/phicomm-a1-remote/releases/tag/v1.1.1) · [踩坑记录与排障](docs/pitfalls.md) · [协议和测试](docs/protocol.md)**
 
 开发时使用的是 [OpenIoT 社区固件](https://github.com/phicomm-io/iotcloud-community-firmware) `1.0.0-8778fd` 的 A1。原厂固件兼容性未知。APK 是手机应用，请勿当作净化器固件刷入。
 
-## 使用
+## 先让净化器连上 Wi-Fi
+
+这台 A1 最后用 **Windows 版 EasyLink** 配网成功。先去路由器的「在线设备」里按机身 MAC 找 A1，再决定下一步。
+
+| 现在看到的情况 | 下一步 |
+| --- | --- |
+| 原厂 A1 没有 IP | [准备 2.4 GHz Wi-Fi，在 Windows 上运行 EasyLink](docs/wifi.md) |
+| 原厂 A1 已有 IP | 保留配网结果，按[社区 A1 指南](https://phicomm-io.github.io/guides/a1-no-disassembly.html)核对固件和机型 |
+| 已装 OpenIoT，出现 `A1-AP-XXXXXX` | [连接设备热点，填入家庭 Wi-Fi，再回路由器查新 IP](docs/wifi.md#openiot) |
+| 已能打开 OpenIoT 设备网页 | 直接使用下方遥控器，自动发现失败时手填 A1 的 IP |
+
+## 使用遥控器
 
 1. 从 Releases 下载安装包，让手机和 A1 接入同一家庭局域网。
 2. 首次启动时选“发现局域网中的 A1”，也可以手动输入路由器中显示的 A1 IPv4 地址。v1.1.1 去掉了开发时固定的设备地址，覆盖安装会沿用上次成功连接的记录。
